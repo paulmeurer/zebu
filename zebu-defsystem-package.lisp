@@ -103,18 +103,7 @@
 
 ; edit the following form for your Lisp, and the directory where you keep Zebu
 (defparameter *ZEBU-directory*
-  (translate-logical-pathname #p"lisp:lib;zebu;") ;; is a hack alltogether
-  #+old
-  (make-pathname 
-   :directory  ;; Might be loading zebu-package-fasl from the binary directory
-   #+test
-   (print (nreverse (nthcdr 2 (reverse (pathname-directory (print *load-truename*))))))
-   #+old
-   (remove ;;#+64bit "binary-64bit" #-64bit "binary"
-	   (pathname-directory *load-truename*)
-           :from-end t :test #'string-equal
-           :count 1 ;; :end 1 bug!!
-	   ))
+  (translate-logical-pathname #p"projects:zebu;") ;; is a hack alltogether
   "The location of the ZEBU source files.")
    
 ;;---------------------------------------------------------------------------;
